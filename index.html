@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Design Store</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    .samples {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .sample {
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+      width: 200px;
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .cta-button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to the AI Design Store</h1>
+  <p>Choose from AI-generated templates or create your own design!</p>
+
+  <div class="samples">
+    <div class="sample">
+      <img src="sample1.jpg" alt="Sample Design 1">
+      <p>Abstract Waves</p>
+    </div>
+    <div class="sample">
+      <img src="sample2.jpg" alt="Sample Design 2">
+      <p>Cyber Tiger</p>
+    </div>
+    <div class="sample">
+      <img src="sample3.jpg" alt="Sample Design 3">
+      <p>Minimal Logo</p>
+    </div>
+  </div>
+
+<h2>Create Your Design</h2>
+<form id="designForm">
+  <input type="text" id="designInput" placeholder="Describe your design idea" required style="width: 300px; padding: 8px;">
+  <button type="submit" class="cta-button">Submit</button>
+</form>
+<p id="responseMessage" style="color: green; font-weight: bold; margin-top: 10px;"></p>
+
+<script>
+  const form = document.getElementById('designForm');
+  const input = document.getElementById('designInput');
+  const response = document.getElementById('responseMessage');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const userDesign = input.value.trim();
+    if (userDesign) {
+      response.textContent = `Thanks for your design idea: "${userDesign}". AI design generation coming soon!`;
+      input.value = '';
+    }
+  });
+</script>
+  </body>
+</html>
